@@ -1,7 +1,6 @@
-/* Antigravity Powerpack · Theme Studio 基础样式与看图毛玻璃胶囊修复 */
+/* Antigravity Powerpack · Theme Studio 基础样式（适配 Antigravity Tailwind v4 变量体系 + 看图毛玻璃胶囊修复） */
 
 :root {
-  --agpp-radius: 12px;
   --agpp-accent: #60A5FA;
 }
 
@@ -40,51 +39,88 @@ body.dark-theme {
   -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
 }
 
-/* 2. Theme Studio 预设皮肤变量覆写 */
-html[data-agpp-theme="obsidian-glass"] body.dark,
-html[data-agpp-theme="obsidian-glass"] body.theme-dark {
-  --background: #0B0E14 !important;
+/* 2. Theme Studio 预设皮肤变量覆写（同时覆盖 :root 与 body 变量以确保高优先级生效） */
+html[data-agpp-theme="obsidian-glass"],
+html[data-agpp-theme="obsidian-glass"] body {
+  --background: #0A0C10 !important;
+  --color-background: #0A0C10 !important;
   --foreground: #E5E7EB !important;
-  --card: rgba(19, 24, 34, 0.82) !important;
-  --popover: rgba(17, 22, 32, 0.92) !important;
+  --sidebar: #11151C !important;
+  --color-sidebar: #11151C !important;
+  --sidebar-secondary: rgba(255, 255, 255, 0.08) !important;
+  --sidebar-muted: rgba(255, 255, 255, 0.045) !important;
+  --card: rgba(22, 27, 36, 0.88) !important;
+  --card-border: rgba(255, 255, 255, 0.09) !important;
+  --glass-border: rgba(255, 255, 255, 0.10) !important;
+  --popover: #131822 !important;
   --secondary: rgba(148, 163, 184, 0.12) !important;
-  --border: rgba(255, 255, 255, 0.10) !important;
+  --border: rgba(255, 255, 255, 0.09) !important;
   --primary: var(--agpp-accent, #60A5FA) !important;
+  --color-primary: var(--agpp-accent, #60A5FA) !important;
 }
 
-html[data-agpp-theme="midnight-aurora"] body.dark,
-html[data-agpp-theme="midnight-aurora"] body.theme-dark {
-  --background: #09101E !important;
+html[data-agpp-theme="midnight-aurora"],
+html[data-agpp-theme="midnight-aurora"] body {
+  --background: #070E1A !important;
+  --color-background: #070E1A !important;
   --foreground: #E2E8F0 !important;
-  --card: rgba(15, 26, 48, 0.80) !important;
-  --popover: rgba(12, 22, 42, 0.92) !important;
-  --secondary: rgba(96, 165, 250, 0.14) !important;
+  --sidebar: #0B1628 !important;
+  --color-sidebar: #0B1628 !important;
+  --sidebar-secondary: rgba(56, 189, 248, 0.13) !important;
+  --sidebar-muted: rgba(56, 189, 248, 0.06) !important;
+  --card: rgba(13, 25, 46, 0.88) !important;
+  --card-border: rgba(125, 211, 252, 0.16) !important;
+  --glass-border: rgba(125, 211, 252, 0.18) !important;
+  --popover: #0E1A30 !important;
+  --secondary: rgba(56, 189, 248, 0.13) !important;
   --border: rgba(125, 211, 252, 0.14) !important;
   --primary: var(--agpp-accent, #38BDF8) !important;
+  --color-primary: var(--agpp-accent, #38BDF8) !important;
 }
 
-html[data-agpp-theme="mist-minimal"] body:not(.dark):not(.theme-dark),
-html[data-agpp-theme="mist-minimal"] body.theme-light {
-  --background: #F6F8FB !important;
+html[data-agpp-theme="mist-minimal"],
+html[data-agpp-theme="mist-minimal"] body {
+  --background: #F4F6FA !important;
+  --color-background: #F4F6FA !important;
   --foreground: #0F172A !important;
-  --card: rgba(255, 255, 255, 0.88) !important;
-  --popover: rgba(255, 255, 255, 0.96) !important;
-  --secondary: rgba(15, 23, 42, 0.06) !important;
+  --sidebar: #ECEFF5 !important;
+  --color-sidebar: #ECEFF5 !important;
+  --sidebar-secondary: rgba(15, 23, 42, 0.08) !important;
+  --sidebar-muted: rgba(15, 23, 42, 0.045) !important;
+  --card: rgba(255, 255, 255, 0.92) !important;
+  --card-border: rgba(15, 23, 42, 0.10) !important;
+  --glass-border: rgba(15, 23, 42, 0.12) !important;
+  --popover: #FFFFFF !important;
+  --secondary: rgba(15, 23, 42, 0.07) !important;
+  --secondary-foreground: #1E293B !important;
+  --muted-foreground: #475569 !important;
   --border: rgba(15, 23, 42, 0.10) !important;
   --primary: var(--agpp-accent, #2563EB) !important;
+  --color-primary: var(--agpp-accent, #2563EB) !important;
 }
 
+html[data-agpp-theme="warm-sepia"],
 html[data-agpp-theme="warm-sepia"] body {
-  --background: #F4EFE6 !important;
+  --background: #F3EDE2 !important;
+  --color-background: #F3EDE2 !important;
   --foreground: #292524 !important;
-  --card: rgba(252, 249, 242, 0.92) !important;
-  --popover: rgba(252, 249, 242, 0.98) !important;
-  --secondary: rgba(120, 113, 108, 0.11) !important;
+  --sidebar: #EAE2D3 !important;
+  --color-sidebar: #EAE2D3 !important;
+  --sidebar-secondary: rgba(68, 64, 60, 0.10) !important;
+  --sidebar-muted: rgba(68, 64, 60, 0.05) !important;
+  --card: rgba(252, 249, 242, 0.94) !important;
+  --card-border: rgba(68, 64, 60, 0.13) !important;
+  --glass-border: rgba(68, 64, 60, 0.15) !important;
+  --popover: #FCF8F0 !important;
+  --secondary: rgba(68, 64, 60, 0.10) !important;
+  --secondary-foreground: #292524 !important;
+  --muted-foreground: #57534E !important;
   --border: rgba(68, 64, 60, 0.13) !important;
   --primary: var(--agpp-accent, #D97706) !important;
+  --color-primary: var(--agpp-accent, #D97706) !important;
 }
 
-/* 3. 毛玻璃弹层与细腻滚动条 */
+/* 3. 毛玻璃弹层与细腻排版 */
 html[data-agpp-glass="1"] [data-testid="model-selector-panel"],
 html[data-agpp-glass="1"] [role="menu"],
 html[data-agpp-glass="1"] [role="dialog"] {
@@ -108,17 +144,17 @@ html[data-agpp-compact="1"] .prose {
   padding: 14px;
   border-radius: 16px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  background: rgba(18, 22, 30, 0.92);
+  background: rgba(18, 22, 30, 0.94);
   color: #F1F5F9;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(20px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
 }
 
 html:has(body.theme-light:not(.dark):not(.theme-dark)) #agpp-theme-panel {
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   color: #0F172A;
   border-color: rgba(15, 23, 42, 0.12);
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
@@ -126,6 +162,7 @@ html:has(body.theme-light:not(.dark):not(.theme-dark)) #agpp-theme-panel {
 
 #agpp-theme-panel.is-hidden {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform: translateY(8px) scale(0.97);
 }

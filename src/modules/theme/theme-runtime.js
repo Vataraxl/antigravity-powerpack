@@ -8,6 +8,7 @@
   }
   document.getElementById('agy-custom-theme-base-css')?.remove();
 
+  const STYLE_ID = 'agpp-theme-studio-inline-css';
   const STORAGE_KEY = 'agpp:theme-studio:v1';
   const PRESETS = [
     { id: 'obsidian-glass', label: '曜石毛玻璃', dot: '#111827', dark: true },
@@ -23,6 +24,18 @@
     window.__AGPP_THEME_DEFAULTS__ || {}
   );
 
+  function ensureInlineCss() {
+    const cssText = window.__AGPP_THEME_CSS__;
+    if (!cssText) return;
+    let el = document.getElementById(STYLE_ID);
+    if (!el) {
+      el = document.createElement('style');
+      el.id = STYLE_ID;
+      (document.head || document.documentElement).appendChild(el);
+    }
+    if (el.textContent !== cssText) el.textContent = cssText;
+  }
+
   function loadPrefs() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -36,8 +49,20 @@
   }
 
   let prefs = loadPrefs();
+  const initialBodyDark = document.body ? document.body.classList.contains('dark') : true;
+
+  function syncLightDarkClasses(presetDark) {
+    if (!document.body) return;
+    const useDark = presetDark === null ? initialBodyDark : presetDark;
+    document.documentElement.classList.toggle('dark', useDark);
+    document.body.classList.toggle('dark', useDark);
+    document.body.classList.toggle('dark-theme', useDark);
+    document.body.classList.toggle('theme-dark', useDark);
+    document.body.classList.toggle('theme-light', !useDark);
+  }
 
   function applyTheme(next) {
+    ensureInlineCss();
     prefs = Object.assign({}, prefs, next);
     savePrefs(prefs);
     const root = document.documentElement;
@@ -45,6 +70,8 @@
     root.setAttribute('data-agpp-glass', prefs.glass ? '1' : '0');
     root.setAttribute('data-agpp-compact', prefs.compact ? '1' : '0');
     root.style.setProperty('--agpp-accent', prefs.accent || '#60A5FA');
+    const presetObj = PRESETS.find((p) => p.id === prefs.preset);
+    syncLightDarkClasses(presetObj ? presetObj.dark : null);
     renderControls();
   }
 
@@ -53,6 +80,7 @@
   let isOpen = false;
 
   function ensureUI() {
+    ensureInlineCss();
     if (!document.body) return;
     if (!document.getElementById('agpp-theme-fab')) {
       fab = document.createElement('button');
@@ -154,15 +182,17 @@
     if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 't') {
       e.preventDefault();
       togglePanel();
-    }
-  };
-  const onDocClick = (e) => {
-    if (isOpen && panel && !panel.contains(e.target) && fab && !fab.contains(e.target)) {
+    } else if (e.key === 'Escape' && isOpen) {
       togglePanel(false);
     }
   };
-  window.addEventListener('keydown', onKeyDown);
-  document.addEventListener('click', onDocClick);
+  const onDocPointerDown = (e) => {
+    if (isOpen && panel && !panel.contains(e.target) && (!fab || !fab.contains(e.target))) {
+      togglePanel(false);
+    }
+  };
+  window.addEventListener('keydown', onKeyDown, true);
+  document.addEventListener('pointerdown', onDocPointerDown, true);
 
   applyTheme(prefs);
   const timer = setInterval(ensureUI, 1500);
@@ -176,9 +206,10 @@
 
   window.__AGPP_THEME_CLEANUP__ = () => {
     clearInterval(timer);
-    window.removeEventListener('keydown', onKeyDown);
-    document.removeEventListener('click', onDocClick);
+    window.removeEventListener('keydown', onKeyDown, true);
+    document.removeEventListener('pointerdown', onDocPointerDown, true);
     document.getElementById('agpp-theme-panel')?.remove();
     document.getElementById('agpp-theme-fab')?.remove();
+    document.getElementById(STYLE_ID)?.remove();
   };
 })();

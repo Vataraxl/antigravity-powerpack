@@ -90,6 +90,7 @@
       }
       #${POPOVER_ID}.is-hidden {
         opacity: 0;
+        visibility: hidden;
         pointer-events: none;
         transform: translateY(-6px) scale(0.98);
       }
@@ -322,13 +323,20 @@
     } catch (_) {}
   }
 
-  const onDocClick = (e) => {
-    if (popoverOpen && popoverEl && !popoverEl.contains(e.target) && pillEl && !pillEl.contains(e.target)) {
+  const onDocPointerDown = (e) => {
+    if (popoverOpen && popoverEl && !popoverEl.contains(e.target) && (!pillEl || !pillEl.contains(e.target))) {
       popoverOpen = false;
       renderPopover();
     }
   };
-  document.addEventListener('click', onDocClick);
+  const onEscKey = (e) => {
+    if (e.key === 'Escape' && popoverOpen) {
+      popoverOpen = false;
+      renderPopover();
+    }
+  };
+  document.addEventListener('pointerdown', onDocPointerDown, true);
+  window.addEventListener('keydown', onEscKey, true);
 
   refreshTelemetry();
   const pollTimer = setInterval(refreshTelemetry, 2500);
@@ -340,7 +348,8 @@
 
   window.__AGPP_DASHBOARD_CLEANUP__ = () => {
     clearInterval(pollTimer);
-    document.removeEventListener('click', onDocClick);
+    document.removeEventListener('pointerdown', onDocPointerDown, true);
+    window.removeEventListener('keydown', onEscKey, true);
     document.getElementById(PILL_ID)?.remove();
     document.getElementById(POPOVER_ID)?.remove();
     document.getElementById(STYLE_ID)?.remove();

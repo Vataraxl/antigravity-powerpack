@@ -8,6 +8,11 @@ const { patchMenuJs, patchTrayJs, patchUpdaterJs } = require('../src/modules/i18
 
 test('基础 UI 词典与空白保留行为准确', () => {
   assert.equal(translateString('Settings'), '设置');
+  assert.equal(translateString('Workspace'), '工作区');
+  assert.equal(translateString('Antigravity'), '反重力智能编程');
+  assert.equal(translateString('Automations'), '自动化任务');
+  assert.equal(translateString('Pinned Conversations'), '置顶对话');
+  assert.equal(translateString('Ask anything, @ to mention, / for actions'), '输入任何问题，@ 引用上下文，/ 触发指令');
   assert.equal(translateString('  New Conversation  '), '  新建对话  ');
   assert.equal(translateString('Stop execution'), '停止执行');
 });
@@ -15,6 +20,8 @@ test('基础 UI 词典与空白保留行为准确', () => {
 test('动态正则模板正确匹配计数、耗时与模型状态', () => {
   assert.equal(translateString('Turn 3 of 11'), '第 3 / 11 轮');
   assert.equal(translateString('Thought for 6.5s'), '已思考 6.5 秒');
+  assert.equal(translateString('Worked for 6m'), '已运行 6 分钟');
+  assert.equal(translateString('Running npm test'), '正在执行 npm test');
   assert.equal(translateString('3 files changed'), '已变更 3 个文件');
   assert.equal(
     translateString('Select model, current: Gemini 4 Hydrogen Extra'),

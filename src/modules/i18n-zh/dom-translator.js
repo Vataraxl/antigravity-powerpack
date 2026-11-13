@@ -2,14 +2,9 @@
 
 /**
  * Antigravity Powerpack · 高性能增量 DOM 本地化引擎 (原创 WeakMap + TreeWalker 实现)
- * 特点：
- * - 使用 WeakMap 记录原始文本节点，支持随时无损还原或动态刷新；
- * - 严格避开代码块、编辑器、用户提问区、终端及标注 data-ag-localization-skip="true" 的插件节点；
- * - 通过 requestAnimationFrame 合并高频 DOM 变化，避免流式输出期间卡顿。
  */
 
 function createDomTranslatorScript(dictModuleSource) {
-  // 将词典纯函数内联打包进浏览器可执行 IIFE（零外部依赖，支持 CDP 热注入）
   return `;(function () {
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -32,20 +27,26 @@ function createDomTranslatorScript(dictModuleSource) {
   const originalTexts = new WeakMap();
   const translatedNodes = new Set();
 
-  function isSkippedElement(el) {
+  function isSkippedTextContainer(el) {
     if (!el || el.nodeType !== 1) return false;
     if (SKIP_TAGS.has(el.tagName)) return true;
     if (el.closest('[data-ag-localization-skip="true"]')) return true;
     if (el.closest('.monaco-editor, .cm-editor, .xterm, [contenteditable="true"], pre, code')) return true;
-    // 在 Markdown 正文/聊天内容中仅翻译显式控件按钮，绝不改写正文本身
     if (el.closest(PROSE_SELECTOR) && !el.closest(UI_CONTROL_SELECTOR)) return true;
+    return false;
+  }
+
+  function isSkippedAttrElement(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (SKIP_TAGS.has(el.tagName)) return true;
+    if (el.closest('[data-ag-localization-skip="true"]')) return true;
     return false;
   }
 
   function translateTextNode(node) {
     if (!node || node.nodeType !== 3) return;
     const parent = node.parentElement;
-    if (!parent || isSkippedElement(parent)) return;
+    if (!parent || isSkippedTextContainer(parent)) return;
     const cur = node.nodeValue;
     if (!cur || !cur.trim()) return;
     const orig = originalTexts.has(node) ? originalTexts.get(node) : cur;
@@ -57,9 +58,9 @@ function createDomTranslatorScript(dictModuleSource) {
     }
   }
 
-  const ATTRS = ['aria-label', 'placeholder', 'title'];
+  const ATTRS = ['aria-label', 'placeholder', 'data-placeholder', 'title'];
   function translateElementAttrs(el) {
-    if (!el || el.nodeType !== 1 || isSkippedElement(el)) return;
+    if (!el || el.nodeType !== 1 || isSkippedAttrElement(el)) return;
     for (let i = 0; i < ATTRS.length; i++) {
       const attr = ATTRS[i];
       const val = el.getAttribute(attr);
@@ -89,7 +90,7 @@ function createDomTranslatorScript(dictModuleSource) {
     let node;
     while ((node = walker.nextNode())) {
       if (node.nodeType === 1) {
-        if (isSkippedElement(node)) continue;
+        if (isSkippedAttrElement(node)) continue;
         translateElementAttrs(node);
       } else if (node.nodeType === 3) {
         translateTextNode(node);
@@ -147,7 +148,7 @@ function createDomTranslatorScript(dictModuleSource) {
   });
 
   window.__AGPP_I18N_ZH__ = {
-    version: '1.0.0',
+    version: '1.1.0',
     rescan: () => scanRoot(document.body),
     stats: () => ({ translatedTextNodes: translatedNodes.size }),
   };
