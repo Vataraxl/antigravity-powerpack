@@ -1,0 +1,33 @@
+{
+  "name": "antigravity-powerpack",
+  "version": "1.0.0",
+  "description": "面向 Google Antigravity 桌面端的模块化六合一开源增强套件：免 TUN 代理、Theme Studio 轻量主题引擎、简体中文界面本地化、Token 实时监测看板、Astra 推理强度滑块、Go 后端 512K/1M 上下文扩展与防更新自愈。",
+  "main": "src/core/orchestrator.js",
+  "bin": {
+    "antigravity-powerpack": "bin/powerpack.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "install-pack": "node bin/powerpack.js install",
+    "repair": "node bin/powerpack.js repair",
+    "status": "node bin/powerpack.js status",
+    "autofix": "node bin/powerpack.js autofix",
+    "restore": "node bin/powerpack.js restore",
+    "test": "node --test test/*.test.js",
+    "lint:syntax": "node -e \"const fs=require('fs'),path=require('path'),cp=require('child_process');function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory()&&e.name!=='node_modules'&&e.name!=='.git')walk(p);else if(e.isFile()&&p.endsWith('.js'))cp.execFileSync(process.execPath,['--check',p]);}}walk('.');console.log('Syntax check passed.');\""
+  },
+  "keywords": [
+    "antigravity",
+    "google-antigravity",
+    "electron",
+    "token-dashboard",
+    "i18n",
+    "theme",
+    "context-limit",
+    "proxy"
+  ],
+  "author": "Vataraxl",
+  "license": "MIT"
+}

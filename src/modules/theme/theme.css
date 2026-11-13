@@ -1,0 +1,253 @@
+/* Antigravity Powerpack · Theme Studio 基础样式与看图毛玻璃胶囊修复 */
+
+:root {
+  --agpp-radius: 12px;
+  --agpp-accent: #60A5FA;
+}
+
+/* 1. 看图与 Mermaid 模态窗全屏对齐修复（消除顶部白条） */
+[data-testid="media-modal"],
+div[class*="animate-backdropFadeIn"]:has(~ div [data-testid="mermaid-lightbox-viewport"]),
+div[class*="animate-backdropFadeIn"]:has(~ * [data-testid="mermaid-lightbox-viewport"]) {
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+}
+
+html:not(.dark):not(.theme-dark) body.theme-light,
+html:not(.dark):not(.theme-dark) body:not(.dark):not(.dark-theme) {
+  --media-capsule-bg: rgba(244, 245, 248, 0.90);
+  --media-capsule-border: rgba(15, 23, 42, 0.10);
+  --media-capsule-fg: #1E293B;
+  --media-capsule-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+body.theme-dark,
+body.dark,
+body.dark-theme {
+  --media-capsule-bg: rgba(24, 28, 38, 0.82);
+  --media-capsule-border: rgba(255, 255, 255, 0.14);
+  --media-capsule-fg: #F1F5F9;
+  --media-capsule-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+[data-testid="zoom-controls"] {
+  background: var(--media-capsule-bg) !important;
+  border: 1px solid var(--media-capsule-border) !important;
+  color: var(--media-capsule-fg) !important;
+  box-shadow: var(--media-capsule-shadow) !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+}
+
+/* 2. Theme Studio 预设皮肤变量覆写 */
+html[data-agpp-theme="obsidian-glass"] body.dark,
+html[data-agpp-theme="obsidian-glass"] body.theme-dark {
+  --background: #0B0E14 !important;
+  --foreground: #E5E7EB !important;
+  --card: rgba(19, 24, 34, 0.82) !important;
+  --popover: rgba(17, 22, 32, 0.92) !important;
+  --secondary: rgba(148, 163, 184, 0.12) !important;
+  --border: rgba(255, 255, 255, 0.10) !important;
+  --primary: var(--agpp-accent, #60A5FA) !important;
+}
+
+html[data-agpp-theme="midnight-aurora"] body.dark,
+html[data-agpp-theme="midnight-aurora"] body.theme-dark {
+  --background: #09101E !important;
+  --foreground: #E2E8F0 !important;
+  --card: rgba(15, 26, 48, 0.80) !important;
+  --popover: rgba(12, 22, 42, 0.92) !important;
+  --secondary: rgba(96, 165, 250, 0.14) !important;
+  --border: rgba(125, 211, 252, 0.14) !important;
+  --primary: var(--agpp-accent, #38BDF8) !important;
+}
+
+html[data-agpp-theme="mist-minimal"] body:not(.dark):not(.theme-dark),
+html[data-agpp-theme="mist-minimal"] body.theme-light {
+  --background: #F6F8FB !important;
+  --foreground: #0F172A !important;
+  --card: rgba(255, 255, 255, 0.88) !important;
+  --popover: rgba(255, 255, 255, 0.96) !important;
+  --secondary: rgba(15, 23, 42, 0.06) !important;
+  --border: rgba(15, 23, 42, 0.10) !important;
+  --primary: var(--agpp-accent, #2563EB) !important;
+}
+
+html[data-agpp-theme="warm-sepia"] body {
+  --background: #F4EFE6 !important;
+  --foreground: #292524 !important;
+  --card: rgba(252, 249, 242, 0.92) !important;
+  --popover: rgba(252, 249, 242, 0.98) !important;
+  --secondary: rgba(120, 113, 108, 0.11) !important;
+  --border: rgba(68, 64, 60, 0.13) !important;
+  --primary: var(--agpp-accent, #D97706) !important;
+}
+
+/* 3. 毛玻璃弹层与细腻滚动条 */
+html[data-agpp-glass="1"] [data-testid="model-selector-panel"],
+html[data-agpp-glass="1"] [role="menu"],
+html[data-agpp-glass="1"] [role="dialog"] {
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+html[data-agpp-compact="1"] [data-testid="composer-input"],
+html[data-agpp-compact="1"] .prose {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* 4. Theme Studio 浮动切换面板样式 */
+#agpp-theme-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 58px;
+  z-index: 99998;
+  width: 288px;
+  padding: 14px;
+  border-radius: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: rgba(18, 22, 30, 0.92);
+  color: #F1F5F9;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+html:has(body.theme-light:not(.dark):not(.theme-dark)) #agpp-theme-panel {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0F172A;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+}
+
+#agpp-theme-panel.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.97);
+}
+
+.agpp-ts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.agpp-ts-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.agpp-ts-close {
+  border: none;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.agpp-ts-close:hover {
+  opacity: 1;
+  background: rgba(148, 163, 184, 0.16);
+}
+
+.agpp-ts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.agpp-ts-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(148, 163, 184, 0.08);
+  color: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.agpp-ts-chip.is-active {
+  border-color: var(--agpp-accent, #60A5FA);
+  background: color-mix(in srgb, var(--agpp-accent, #60A5FA) 18%, transparent);
+  font-weight: 600;
+}
+
+.agpp-ts-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.agpp-ts-accents {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.agpp-ts-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.agpp-ts-dot.is-active {
+  transform: scale(1.15);
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.45);
+}
+
+.agpp-ts-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  padding: 5px 2px;
+  cursor: pointer;
+}
+
+#agpp-theme-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 99997;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.55);
+  color: #E2E8F0;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  opacity: 0.72;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+#agpp-theme-fab:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
