@@ -1,6 +1,6 @@
 # 第三方组件与灵感致谢声明 (Third-Party Notices & Credits)
 
-本仓库 (`antigravity-powerpack`) 中的所有 JavaScript/CSS 源码、UI 组件、词库字典、测试及二进制解析实现均以 MIT 协议全新编写；部分功能设计与兼容思路受开源社区先行探索启发，特此致谢并说明第三方二进制的获取边界。
+本仓库 (`antigravity-powerpack`) 中的所有 JavaScript/CSS 源码、UI 组件、词库字典、测试及二进制解析实现均以 [MITNC-1.0](LICENSE) 协议全新编写；部分功能设计与兼容思路受开源社区先行探索启发，特此致谢并说明第三方二进制的获取边界。
 
 ---
 

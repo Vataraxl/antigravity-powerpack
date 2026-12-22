@@ -1,5 +1,7 @@
 # Antigravity Powerpack
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 面向 Google Antigravity 桌面客户端（Windows x64）的**模块化六合一开源增强套件**：将网络代理、视觉外观、中文界面、Token 遥测、推理强度滑块、Go 后端 512K/1M 上下文扩容与跨版本防更新自愈整合为统一、轻量、无第三方依赖的纯净 Node.js 工程。
 
 ---
@@ -105,4 +107,4 @@ npm test
 
 - 客户端 `app.asar` 原版备份保留于安装目录 `resources/app.asar.stock-backup`；
 - 后端 `language_server.exe` 原版备份与 JSON 清单存储于 `%USERPROFILE%\.gemini\agy-patches\`，每次修改前均执行字节与 SHA-256 严格校验；
-- 本仓库代码以 MIT 协议开源，无任何预编译二进制与私有配置。第三方下载说明与开源灵感致谢详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 本仓库代码采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 协议（`LicenseRef-MITNC-1.0`），无任何预编译二进制与私有配置。第三方下载说明与开源灵感致谢详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
